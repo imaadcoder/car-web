@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f2eb" />
+  <meta name="description" content="Explore Toyota cars, accessories, service and roadside assistance in one premium showroom experience." />
+  <title>TOYOTA — The Motive Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="toyota.css" />
+  <script src="toyota.js" defer></script>
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="The Motive Room home"><span class="brand-mark">T</span><span>TOYOTA<small>THE MOTIVE ROOM</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#cars">THE LINE-UP</a><a href="#accessories">ACCESSORIES</a><a href="#service">SERVICE</a><a href="#assistance">ROAD ASSIST</a>
+    </nav>
+    <a class="header-cta" href="#cars">FIND YOUR TOYOTA <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image" role="img" aria-label="Premium SUV on a mountain road"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LEGACY IN EVERY LINE</p>
+        <h1>ARRIVE<br />LIKE YOU<br /><em>MEAN IT.</em></h1>
+        <p class="hero-copy">A considered collection of Toyota. Choose the machine, make it yours, and let every mile say more.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#cars">EXPLORE THE LINE-UP <span>↗</span></a><a href="#service" class="text-link">OWNERS' LOUNGE <span>→</span></a></div>
+      </div>
+      <div class="hero-foot"><span>01 / 03</span><span class="hero-foot-rule"></span><span>ENGINEERED FOR THE LONG WAY</span><span class="hero-scroll">SCROLL TO DISCOVER ↓</span></div>
+      <div class="hero-stamp"><span>EST.</span><strong>1937</strong><span>QUALITY / DURABILITY / RELIABILITY</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <p>BUILT ON TRUST.<br /><span>MADE FOR WHAT'S NEXT.</span></p>
+      <div class="intro-stat"><strong>30</strong><span>MODELS TO<br />MAKE YOURS</span></div>
+      <div class="intro-stat"><strong>01</strong><span>PLACE FOR YOUR<br />WHOLE OWNERSHIP</span></div>
+      <p class="intro-aside">The next chapter starts<br />with a better drive.</p>
+    </section>
+
+    <section class="section cars-section" id="cars">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION / 30 TOYOTA MODELS</p><h2>FIND YOUR<br /><em>OWN KIND OF DRIVE.</em></h2></div>
+        <p class="section-description">From the city run to the far horizon, meet the Toyota made for your kind of ambition.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter cars by body style">
+          <button class="filter-tab active" data-filter="all">ALL MODELS <span>30</span></button>
+          <button class="filter-tab" data-filter="suv">SUV / MPV</button>
+          <button class="filter-tab" data-filter="hatchback">HATCHBACK</button>
+          <button class="filter-tab" data-filter="sedan">SEDAN</button>
+          <button class="filter-tab" data-filter="pickup">PICK-UP</button>
+          <button class="filter-tab" data-filter="sports">SPORTS</button>
+        </div>
+        <label class="sort-label">SORT BY <select id="carSort"><option value="featured">FEATURED</option><option value="price-low">PRICE: LOW TO HIGH</option><option value="price-high">PRICE: HIGH TO LOW</option></select></label>
+      </div>
+      <div class="car-grid" id="carGrid" aria-live="polite"></div>
+      <p class="price-disclaimer">India prices are indicative ex-showroom estimates and may change by city, variant and date. International models are shown for range discovery; local availability and prices vary by market. Vehicle photographs are sourced from official Toyota model pages. Confirm details with an authorised dealer.</p>
+    </section>
+
+    <section class="signature-section">
+      <div class="signature-photo" role="img" aria-label="Luxury car on a scenic road"></div>
+      <div class="signature-copy"><p class="eyebrow"><span class="eyebrow-line"></span> MORE THAN THE MOMENT</p><h2>CONFIDENCE<br />THAT GOES<br /><em>THE DISTANCE.</em></h2><p>Thoughtful engineering. A reassuring ownership journey. And the freedom to take the long way home.</p><a class="text-link" href="#service">THE OWNERSHIP EXPERIENCE <span>→</span></a></div>
+      <span class="signature-index">02 — THE DRIVE</span>
+    </section>
+
+    <section class="section accessory-section" id="accessories">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE FINISHING TOUCH</p><h2>MAKE IT<br /><em>MORE YOURS.</em></h2></div><p class="section-description">Genuine-inspired essentials to add a little more comfort, character and capability.</p></div>
+      <div class="accessory-layout">
+        <div class="accessory-list" id="accessoryList"></div>
+        <aside class="cart-panel">
+          <div class="cart-panel-head"><span>YOUR EDIT</span><span class="cart-count" id="cartCount">0</span></div>
+          <div id="cartItems" class="cart-items"><p class="empty-cart">Your edit starts here.<br />Add an accessory to see it here.</p></div>
+          <div class="cart-total"><span>ESTIMATED TOTAL</span><strong id="cartTotal">₹0</strong></div>
+          <button class="button button-gold button-full" id="checkoutButton">ENQUIRE ABOUT YOUR EDIT <span>→</span></button>
+          <small>Availability and fitment vary by model. Final quote confirmed by your dealer.</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="service-section" id="service">
+      <div class="service-image" role="img" aria-label="Technician servicing a vehicle"></div>
+      <div class="service-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> KEEP THE GOOD GOING</p>
+        <h2>CARE THAT<br />KNOWS YOUR<br /><em>TOYOTA.</em></h2>
+        <p>Book a service request and we'll keep your next visit moving. Our team will confirm the appointment details with you.</p>
+        <form class="service-form" id="serviceForm">
+          <label>YOUR NAME<input name="name" autocomplete="name" placeholder="How should we address you?" required /></label>
+          <label>PHONE NUMBER<input name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" pattern="[+]?[0-9 ()-]{10,18}" required /></label>
+          <div class="form-row"><label>YOUR TOYOTA<select name="model" required><option value="">Select a model</option></select></label><label>PREFERRED DATE<input name="date" id="serviceDate" type="date" required /></label></div>
+          <label>WHAT DO YOU NEED?<select name="need"><option>Periodic service</option><option>Inspection / repair</option><option>Body and paint</option><option>Other — call me to discuss</option></select></label>
+          <button class="button button-gold" type="submit">REQUEST A SERVICE SLOT <span>→</span></button>
+        </form>
+        <div class="form-status" id="serviceStatus" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section tracking-section" id="tracking">
+      <div class="tracking-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE PART YOU'RE WAITING FOR</p><h2>TRACK YOUR<br /><em>PART ORDER.</em></h2><p>Enter the order reference your service centre shared to see the latest demo status.</p>
+        <form class="track-form" id="trackForm"><label for="trackingId">ORDER REFERENCE</label><div><input id="trackingId" placeholder="e.g. TM-2048" required /><button class="button button-gold" type="submit">TRACK <span>→</span></button></div></form>
+        <p class="tracking-hint">Try <button type="button" class="inline-code" data-track="TM-2048">TM-2048</button> or <button type="button" class="inline-code" data-track="TM-7316">TM-7316</button> to preview the experience.</p>
+        <details class="part-order-details"><summary>RECORD A PART ORDER IN THIS DEMO <span>+</span></summary>
+          <form class="part-order-form" id="partOrderForm">
+            <label>YOUR TOYOTA<select name="model" required><option value="">Select a model</option></select></label>
+            <label>PART ORDERED<input name="part" placeholder="e.g. Cabin air filter" maxlength="70" required /></label>
+            <label>SERVICE CENTRE<input name="centre" placeholder="e.g. Central Toyota, Jaipur" maxlength="70" required /></label>
+            <button class="button button-gold" type="submit">SAVE & GET TRACKING ID <span>→</span></button>
+          </form>
+          <p>Demo only: this saves a local record and creates a reference. It does not place an order with Toyota or a service centre.</p>
+        </details>
+      </div>
+      <div class="tracking-card" id="trackingResult" aria-live="polite"><div class="tracking-empty"><span class="track-icon">↗</span><strong>YOUR UPDATE, WHEN YOU NEED IT.</strong><p>Enter an order reference to reveal its latest update.</p></div></div>
+    </section>
+
+    <section class="assistance-section" id="assistance">
+      <div class="assistance-backdrop"></div><div class="assistance-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> WHEN THE ROAD HAS OTHER PLANS</p>
+        <h2>WE'RE WITH<br />YOU <em>OUT THERE.</em></h2>
+        <p>Request roadside assistance and we'll save your details on this device so you can follow up with the support team.</p>
+        <form class="assistance-form" id="assistanceForm">
+          <label>YOUR NAME<input name="name" autocomplete="name" placeholder="Your name" required /></label>
+          <label>CALL-BACK NUMBER<input name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" pattern="[+]?[0-9 ()-]{10,18}" required /></label>
+          <label>WHAT'S HAPPENED?<select name="issue"><option>Vehicle breakdown</option><option>Flat tyre</option><option>Battery assistance</option><option>Out of fuel</option><option>Other assistance</option></select></label>
+          <label>LOCATION / LANDMARK<input name="location" placeholder="Share a nearby landmark" required /></label>
+          <button class="button button-gold" type="submit">SAVE ASSISTANCE REQUEST <span>→</span></button>
+          <small>This demo does not contact emergency services. For immediate help, call your local emergency number or Toyota Roadside Assistance directly.</small>
+        </form>
+        <div class="form-status" id="assistanceStatus" aria-live="polite"></div>
+      </div>
+      <div class="assistance-number"><span>ROADSIDE ASSISTANCE</span><strong>24<span>/</span>7</strong><small>REAL HELP STARTS WITH A REAL CALL</small></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">T</span><span>TOYOTA<small>THE MOTIVE ROOM</small></span></a><p>A premium Toyota showcase concept.<br />Not an official Toyota website.</p><a href="#home" class="footer-top">BACK TO TOP ↑</a><small class="footer-legal">Prices and vehicle specifications are indicative and subject to change. Toyota names, marks and photography belong to Toyota Motor Corporation. This independent concept is not affiliated with Toyota.</small></footer>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open Toyota assistant"><span class="chat-pulse"></span><span class="chat-launcher-icon">✳</span><span>ASK THE MOTIVE ROOM</span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="Toyota website assistant" aria-hidden="true">
+    <div class="chat-head"><div><span class="assistant-avatar">T</span><span><strong>THE MOTIVE ASSISTANT</strong><small><i></i> HERE TO HELP YOU EXPLORE</small></span></div><button id="chatClose" aria-label="Close assistant">×</button></div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="quick-prompts" id="quickPrompts"><button data-prompt="Show me SUVs">SUVs</button><button data-prompt="What is the cheapest Toyota?">Starting prices</button><button data-prompt="How do I book service?">Book service</button></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask about cars, prices, service..." aria-label="Message the assistant" /><button aria-label="Send message">↑</button></form>
+    <p class="chat-note">A helpful on-page guide. Prices are indicative; confirm with a dealer.</p>
+  </section>
+
+  <dialog class="car-dialog" id="carDialog"><button class="dialog-close" id="dialogClose" aria-label="Close vehicle details">×</button><div id="dialogContent"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
